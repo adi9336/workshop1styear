@@ -1,0 +1,156 @@
+=== DOCUMENT: Introduction to Artificial Intelligence ===
+
+Artificial Intelligence (AI) is the simulation of human intelligence processes by
+computer systems. These processes include learning (acquiring information and rules),
+reasoning (using rules to reach conclusions), and self-correction.
+
+AI can be categorized into three types:
+1. Narrow AI (Weak AI): Designed for a specific task, like Siri or chess engines.
+2. General AI (Strong AI): A system that can understand and learn any intellectual task
+   that a human can. This doesn't exist yet.
+3. Super AI: An AI that surpasses human intelligence in all aspects. This is theoretical.
+
+Machine Learning (ML) is a subset of AI where systems learn from data without being
+explicitly programmed. Deep Learning is a subset of ML that uses neural networks with
+many layers.
+
+Common AI applications include: virtual assistants, recommendation systems, autonomous
+vehicles, medical diagnosis, natural language processing, and computer vision.
+
+=== DOCUMENT: What are Large Language Models (LLMs)? ===
+
+Large Language Models (LLMs) are AI models trained on massive amounts of text data.
+They can understand and generate human-like text. Examples include GPT-4 by OpenAI,
+Gemini by Google, and LLaMA by Meta.
+
+How LLMs work:
+1. They are trained on billions of words from books, websites, and articles.
+2. They learn patterns in language — grammar, facts, reasoning, and even some logic.
+3. When you give them a prompt, they predict the most likely next words.
+4. They use a "Transformer" architecture, which helps them understand context.
+
+Key terms:
+- Token: A piece of text (roughly a word or part of a word).
+- Prompt: The input text you give to the model.
+- Temperature: Controls randomness. Low = predictable, High = creative.
+- Context Window: How much text the model can "see" at once.
+
+LLMs are powerful but they have limitations:
+- They can "hallucinate" (make up false information confidently).
+- They don't truly "understand" — they predict patterns.
+- They have a knowledge cutoff date (they don't know recent events).
+
+=== DOCUMENT: What is RAG (Retrieval Augmented Generation)? ===
+
+RAG stands for Retrieval Augmented Generation. It's a technique that makes AI smarter
+by giving it access to external knowledge sources.
+
+The problem RAG solves:
+- LLMs only know what they were trained on (training data has a cutoff date).
+- LLMs can hallucinate (generate false but confident-sounding answers).
+- LLMs don't have access to your private/custom documents.
+
+How RAG works (step by step):
+1. LOAD: Take your documents (PDFs, text files, web pages, etc.)
+2. SPLIT: Break them into smaller chunks (paragraphs or sections)
+3. EMBED: Convert each chunk into a numerical vector (embedding)
+4. STORE: Save these vectors in a vector database (like FAISS)
+5. RETRIEVE: When a user asks a question, find the most relevant chunks
+6. GENERATE: Pass the relevant chunks + question to the LLM for an answer
+
+Why RAG is important:
+- The AI can answer questions about YOUR specific documents
+- Reduces hallucination because answers are grounded in real data
+- No need to retrain the entire model — just update your documents
+- Cost-effective compared to fine-tuning
+
+=== DOCUMENT: What is Multi-Agent AI? ===
+
+Multi-Agent AI systems use multiple AI agents that work together to solve complex tasks.
+Each agent has a specific role, and they collaborate by sharing information.
+
+Think of it like a company:
+- Agent 1 (Researcher): Gathers information
+- Agent 2 (Writer): Creates content based on research
+- Agent 3 (Reviewer): Checks quality and provides feedback
+
+Benefits of Multi-Agent systems:
+1. Specialization: Each agent focuses on what it does best.
+2. Scalability: Add more agents for new capabilities.
+3. Better results: Multiple perspectives lead to higher quality output.
+4. Modularity: Easy to update or replace individual agents.
+
+Popular frameworks for building multi-agent systems:
+- LangGraph (by LangChain): Uses directed graphs to define agent workflows.
+- AutoGen (by Microsoft): Agents can have conversations with each other.
+- CrewAI: Role-based agent collaboration framework.
+
+LangGraph is especially beginner-friendly because:
+- It uses a clear graph structure (nodes = agents, edges = connections)
+- It has built-in state management
+- It supports conditional edges (if-else logic in workflows)
+- It integrates with many LLM providers
+
+=== DOCUMENT: What is LangGraph? ===
+
+LangGraph is a framework for building stateful, multi-agent applications using
+graph-based workflows. It is built on top of LangChain.
+
+Core Concepts:
+1. STATE: A shared data structure that all agents can read and write to.
+   Think of it as a shared notebook that agents pass around.
+
+2. NODES: Individual processing steps (usually agents or functions).
+   Each node takes the state, does something, and returns updated state.
+
+3. EDGES: Connections between nodes that define the flow.
+   - Normal edges: Always go from A to B.
+   - Conditional edges: Go to A or B depending on some condition.
+
+4. GRAPH: The complete workflow connecting all nodes with edges.
+
+Simple Example Flow:
+   START → Researcher → Writer → Reviewer → END
+
+With Conditional Edge:
+   START → Researcher → Writer → Reviewer
+                                    ↓
+                          (Good?) → YES → END
+                                    NO → Writer (loop back)
+
+How to build a LangGraph workflow:
+1. Define your State (what data do agents share?)
+2. Create node functions (what does each agent do?)
+3. Build the graph (connect nodes with edges)
+4. Compile the graph (prepare it to run)
+5. Invoke the graph (pass initial state and let it run!)
+
+=== DOCUMENT: Python Programming Basics ===
+
+Python is a popular, beginner-friendly programming language. Here are some basics:
+
+Variables: Store data
+   name = "Alice"
+   age = 20
+
+Functions: Reusable blocks of code
+   def greet(name):
+       return f"Hello, {name}!"
+
+Classes: Blueprints for objects
+   class Student:
+       def __init__(self, name):
+           self.name = name
+
+Dictionaries: Key-value pairs (very important for AI!)
+   student = {"name": "Alice", "age": 20}
+
+Type Hints: Tell Python what type a variable should be
+   def add(a: int, b: int) -> int:
+       return a + b
+
+TypedDict: A dictionary with defined structure (used in LangGraph!)
+   from typing import TypedDict
+   class MyState(TypedDict):
+       question: str
+       answer: str
